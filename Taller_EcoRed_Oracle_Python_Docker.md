@@ -162,6 +162,7 @@ WHERE table_name IN ('EMPRESAS', 'MATERIALES');
 
 ### Paso 2.1. Clonar el repositorio
 
+RESULTADO DECLONAR EL REPOSITORIO (SE DEBEM CAMBIAR LAS VARIABLES DEL .ENV DESPUES POR LAS PROPIAS):
 <img width="952" height="278" alt="image" src="https://github.com/user-attachments/assets/9da8c19f-f848-4767-bb7b-204246ac2d68" />
 
 En PowerShell (terminal de VS Code), una vez publicado por el docente se ejecuto el siguiente codigo:
@@ -198,6 +199,7 @@ ecored-oracle/
 
 En la instancia de OCI, selecciona **Database connection**. En **TLS authentication**, selecciona **TLS** (no Mutual TLS). Copia la cadena completa del servicio `ecored_low` (o el servicio LOW mostrado por OCI), sin el nombre del alias ni el signo igual que lo separa del descriptor. Debe ser el descriptor que empieza por `(description=`. No necesitas descargar un wallet.
 
+esta es la cadena que se usara para las conexiones entre la pagina y la base de datos:
 <img width="1352" height="114" alt="image" src="https://github.com/user-attachments/assets/ad65ccb6-2fde-4ef3-9bb1-b379a525412c" />
 
 ### Paso 3.2. Crear el archivo de variables de entorno
