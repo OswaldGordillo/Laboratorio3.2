@@ -162,7 +162,9 @@ WHERE table_name IN ('EMPRESAS', 'MATERIALES');
 
 ### Paso 2.1. Clonar el repositorio
 
-En PowerShell (terminal de VS Code), una vez publicado por el docente:
+<img width="952" height="278" alt="image" src="https://github.com/user-attachments/assets/9da8c19f-f848-4767-bb7b-204246ac2d68" />
+
+En PowerShell (terminal de VS Code), una vez publicado por el docente se ejecuto el siguiente codigo:
 
 ```powershell
 git clone https://github.com/adanbeltran/ecored-oracle.git
@@ -171,6 +173,8 @@ code .
 ```
 
 ### Paso 2.2. Identificar los archivos
+
+
 
 ```text
 ecored-oracle/
@@ -191,7 +195,10 @@ ecored-oracle/
 
 ### Paso 3.1. Obtener la cadena de conexión
 
+
 En la instancia de OCI, selecciona **Database connection**. En **TLS authentication**, selecciona **TLS** (no Mutual TLS). Copia la cadena completa del servicio `ecored_low` (o el servicio LOW mostrado por OCI), sin el nombre del alias ni el signo igual que lo separa del descriptor. Debe ser el descriptor que empieza por `(description=`. No necesitas descargar un wallet.
+
+<img width="1352" height="114" alt="image" src="https://github.com/user-attachments/assets/ad65ccb6-2fde-4ef3-9bb1-b379a525412c" />
 
 ### Paso 3.2. Crear el archivo de variables de entorno
 
@@ -206,8 +213,10 @@ DB_USER=ECORED
 DB_PASSWORD=REEMPLAZAR
 DB_DSN=REEMPLAZAR_CON_CADENA_TLS
 ```
-
 Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa la contraseña del usuario ECORED, no la de ADMIN. No publiques `.env` ni lo muestres en el video.
+
+el resultado conseguido fue este:
+<img width="852" height="280" alt="image" src="https://github.com/user-attachments/assets/818485c2-d56c-4fd2-a4f7-c5ac5b978bb0" />
 
 ## Fase 4. Ejecutar y probar desde VS Code
 
@@ -217,18 +226,27 @@ Pega el descriptor TLS completo en una sola línea y sin comillas externas. Usa 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+<img width="1438" height="208" alt="image" src="https://github.com/user-attachments/assets/501b0422-e215-4ccd-818e-09e48180aa35" />
+
+en caso de que el codigo no funcione (como fue mi caso) se debe simplemente copiar y pegar en la terminal el fragmento
+"pip install -r requirements.txt"
 
 ### Paso 4.2. Ejecutar el backend
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+<img width="986" height="189" alt="image" src="https://github.com/user-attachments/assets/764a18d4-d231-47dc-872f-45cbb1afb0b9" />
+en este caso, si no se tiene el .venv entonces solo hay que ejecutar:
+"py app.py"
+
 
 Abre http://localhost:5000/api/estado. El resultado esperado es:
 
 ```json
 {"esquema":"ECORED","estado":"ok"}
 ```
+<img width="681" height="126" alt="image" src="https://github.com/user-attachments/assets/bfdbc720-e416-42a8-9a1e-01e070826e3d" />
 
 Si falla, verifica la IP autorizada, el estado Available, la cadena TLS y las credenciales.
 
@@ -245,6 +263,10 @@ Abre http://localhost:5000, utiliza el acceso simulado y registra:
 
 Pulsa **Guardar empresa**.
 
+RESULTADO:
+
+<img width="1681" height="374" alt="image" src="https://github.com/user-attachments/assets/ffdd9452-aef2-463f-800d-21cb468ab468" />
+
 ### Paso 4.4. Registrar un material
 
 En Materiales registra:
@@ -258,6 +280,10 @@ En Materiales registra:
 | Ubicación | Bodega principal |
 
 Pulsa **Guardar publicación**.
+
+RESULTADO:
+
+<img width="1815" height="878" alt="image" src="https://github.com/user-attachments/assets/26880e88-e228-4340-b4c7-a2a38d7afaf5" />
 
 ### Paso 4.5. Verificar la información en Oracle
 
@@ -275,6 +301,8 @@ SELECT e.nombre, m.tipo_material, m.cantidad, m.unidad
 FROM empresas e
 JOIN materiales m ON e.id_empresa = m.id_empresa;
 ```
+<img width="1348" height="909" alt="image" src="https://github.com/user-attachments/assets/b1713d1a-94e7-4dc1-95a9-7cc824a0f538" />
+como podemos ver en esta captura, el resultado es el esperado, es decir se muestran en una tabla, las empresas ingresadas y los materiales
 
 Detén el backend con `Ctrl+C`.
 
@@ -297,6 +325,8 @@ CMD ["python", "app.py"]
 
 `FROM` selecciona Python, `WORKDIR` establece la carpeta de trabajo, `COPY` copia archivos, `RUN` instala dependencias, `EXPOSE` documenta el puerto y `CMD` inicia el backend.
 
+<img width="1050" height="359" alt="image" src="https://github.com/user-attachments/assets/b7d3babb-d1df-4bc6-996f-e87d6c23633f" />
+
 ### Paso 5.2. Construir la imagen
 
 Abre Docker Desktop y ejecuta en la terminal:
@@ -305,8 +335,11 @@ Abre Docker Desktop y ejecuta en la terminal:
 docker build -t ecored-oracle:v1 .
 docker images
 ```
+docker buoild genera la imagen según los archivpos especificados dentro del dockerfile,
+**Images** comprueba que aparezca `ecored-oracle:v1`.
 
-En **Images** comprueba que aparezca `ecored-oracle:v1`.
+<img width="624" height="16" alt="image" src="https://github.com/user-attachments/assets/d5b46119-810f-470a-ab0a-2e919929d04a" />
+efectivamente, despues de ejecutar docker images, podemos ver que nuestra imagen existe dentro de docker desktop ahora
 
 ### Paso 5.3. Ejecutar el contenedor
 
@@ -320,6 +353,19 @@ docker run -d --name ecored-container -p 127.0.0.1:8080:5000 --env-file .env eco
 
 Abre http://localhost:8080. Ingresa con el acceso simulado, comprueba los registros existentes y registra otra empresa y otro material. Verifica los nuevos datos en Oracle con las consultas del paso 4.5.
 
+REGISTROS NUEVOS:
+MATERIALES:
+<img width="1634" height="844" alt="image" src="https://github.com/user-attachments/assets/f5873eaa-85d6-45ef-8092-5d0140a52d74" />
+
+EMPRESAS:
+
+<img width="1539" height="372" alt="image" src="https://github.com/user-attachments/assets/e15391a9-5c33-4107-8498-c32bd618abd4" />
+
+BASE DE DATOS:
+
+<img width="605" height="305" alt="image" src="https://github.com/user-attachments/assets/6bef51b2-afae-4b3c-84c8-4a3868470b7d" />
+
+
 ### Paso 5.5. Comprobar la persistencia de los datos
 
 ```powershell
@@ -328,6 +374,22 @@ docker start ecored-container
 ```
 
 Vuelve a abrir http://localhost:8080 y comprueba que los registros continúan disponibles.
+
+RESULTADOS FINALES:
+
+EMPRESAS:
+
+<img width="1590" height="483" alt="image" src="https://github.com/user-attachments/assets/0ec2c04f-6773-4c0d-a13d-5435b5a7377e" />
+
+MATERIALES:
+
+<img width="673" height="641" alt="image" src="https://github.com/user-attachments/assets/1d87fab7-4da4-4002-bfda-97d67abc41ef" />
+
+BASE DE DATOS:
+
+<img width="515" height="285" alt="image" src="https://github.com/user-attachments/assets/e258b3b5-4762-4a06-a7c1-36bf7e703fb7" />
+
+con base lo visto tanto en los registros como en la base de datos de oracle, podemos ver que los datos persistieron incluso despues de apagar y volver a encender el contenedor
 
 ## Reto y entregable
 
